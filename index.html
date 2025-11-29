@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spokio English – Escola de Inglês</title> <!-- TROCAR nome se quiser -->
+  <meta name="description" content="Aulas de inglês personalizadas para adultos, com foco em conversação e objetivos reais: viagem, trabalho e intercâmbio.">
+  <style>
+    :root {
+      --primary: #ff6b35;
+      --primary-dark: #e25927;
+      --bg: #0f172a;
+      --bg-light: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --accent: #22c55e;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 20%, #fed7aa, #fb923c 40%, #7c2d12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #0b1120;
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.5), 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.15);
+      background: radial-gradient(circle at top left, rgba(248,250,252,0.1), rgba(15,23,42,0.9));
+      font-size: 0.9rem;
+    }
+
+    .nav-cta span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* LAYOUT GERAL */
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.4rem 3rem;
+    }
+
+    section {
+      padding: 3rem 0 1.5rem;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2.2rem;
+      padding-bottom: 3.4rem;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.16);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-kicker span {
+      display: inline-flex;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right, #fed7aa, #fb923c, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-highlight span {
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-primary {
+      padding: 0.72rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at 10% 0, #fed7aa, #fb923c 40%, #b91c1c 100%);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    }
+
+    .btn-secondary {
+      padding: 0.68rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hero-social-proof {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .hero-social-proof strong {
+      color: #e5e7eb;
+    }
+
+    .hero-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top left, rgba(248,250,252,0.12), rgba(15,23,42,0.95));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      max-width: 320px;
+      font-size: 0.8rem;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .hero-badge-label {
+      color: var(--muted);
+    }
+
+    .hero-badge-value {
+      font-weight: 600;
+    }
+
+    .hero-right {
+      justify-self: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 1.4rem 1.3rem;
+      border-radius: 1.4rem;
+      background: radial-gradient(circle at top, #1f2937, #020617 60%);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.75);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-session-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-session-row span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-card-footer {
+      margin-top: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-card-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
+    /* SOBRE & MÉTODO */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2.2rem;
+      margin-top: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill-list span {
+      font-size: 0.78rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .card {
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.1rem;
+      background: radial-gradient(circle at top, rgba(30,64,175,0.35), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #e5e7eb;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .check-list li {
+      margin-bottom: 0.35rem;
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* PLANOS / PREÇOS */
+
+    .plans {
+      margin-top: 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plan-card {
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.1rem 1.3rem;
+      background: radial-gradient(circle at top, rgba(249,115,22,0.25), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .plan-card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 18px 40px rgba(248, 113, 22, 0.3);
+      position: relative;
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+
+    .plan-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .plan-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .price-row {
+      margin-bottom: 0.4rem;
+    }
+
+    .price-main {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .price-main span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 0.15rem;
+    }
+
+    .price-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0.7rem 0 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .plan-list li {
+      margin-bottom: 0.25rem;
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .plan-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    .plan-cta {
+      margin-top: auto;
+    }
+
+    .plan-cta a {
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .plan-cta a span {
+      font-size: 1.1rem;
+    }
+
+    /* DEPOIMENTOS & FAQ */
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      margin-top: 1.7rem;
+    }
+
+    .testimonial-card {
+      border-radius: 1.1rem;
+      padding: 1rem 1rem 1.2rem;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .testimonial-name {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .testimonial-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .faq-item {
+      margin-bottom: 0.9rem;
+    }
+
+    .faq-item h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* CONTATO */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      margin-top: 1.8rem;
+    }
+
+    .contact-card {
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.1rem 1.3rem;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+
+    .contact-links a {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.95);
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.18rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-submit {
+      justify-self: flex-start;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      color: #111827;
+      cursor: pointer;
+      margin-top: 0.2rem;
+    }
+
+    footer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1.8rem 1.4rem 2.4rem;
+      border-top: 1px solid rgba(31,41,55,0.8);
+      background: #020617;
+      margin-top: 1rem;
+    }
+
+    footer a {
+      color: var(--primary);
+    }
+
+    /* RESPONSIVO */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .hero-card {
+        max-width: 100%;
+      }
+      .grid-2,
+      .plans,
+      .two-cols,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .plans {
+        gap: 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      header {
+        border-bottom-color: rgba(31, 41, 55, 0.9);
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-inline: 1rem;
+      }
+      section {
+        padding-top: 2.2rem;
+      }
+      .hero {
+        padding-top: 1.8rem;
+      }
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-mark">Sp</div> <!-- TROCAR iniciais -->
+        <div>
+          <div>Spokio English</div> <!-- TROCAR nome -->
+          <div style="font-size:0.7rem;color:#9ca3af;">Inglês com foco em conversação</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#metodo">Método</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="nav-cta"><span>Aula experimental</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div>
+        <div class="hero-kicker"><span></span> Escola de inglês online para adultos</div>
+        <h1>Inglês pra vida real, não só pro livro.<br><span>Converse com confiança em meses.</span></h1>
+        <p>
+          Aulas personalizadas, 100% focadas em conversação e no seu objetivo:
+          viagem, trabalho, entrevistas ou destravar de vez o inglês no dia a dia.
+        </p>
+
+        <div class="hero-highlight">
+          <span>✔ Aulas individuais ou em duplas</span>
+          <span>✔ Profess@r brasileiro fluente</span>
+          <span>✔ Material incluso</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="window.location.href='#contato'">
+            Agendar aula experimental gratuita
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+            Ver planos e preços
+          </button>
+        </div>
+
+        <div class="hero-social-proof">
+          <span><strong>+X alunos</strong> atendidos desde 20XX <!-- TROCAR --></span>
+          <span>•</span>
+          <span>Níveis: iniciante ao avançado</span>
+        </div>
+
+        <div style="margin-top:1.1rem;">
+          <div class="hero-badge">
+            <div class="hero-badge-row">
+              <div>
+                <div class="hero-badge-label">Plano mais escolhido</div>
+                <div class="hero-badge-value">1x por semana · 55 min</div>
+              </div>
+              <div>
+                <div class="hero-badge-label">Formato</div>
+                <div class="hero-badge-value">Online · Zoom / Google Meet</div>
+              </div>
+            </div>
+            <div class="hero-badge-row">
+              <div>
+                <div class="hero-badge-label">Enfoque</div>
+                <div class="hero-badge-value">Conversação guiada</div>
+              </div>
+              <div>
+                <div class="hero-badge-label">Perfil</div>
+                <div class="hero-badge-value">Adultos e universitários</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-tag">Agenda aberta</div>
+          <div class="hero-card-title">Agenda da semana</div>
+          <div class="hero-card-sub">Escolha um horário para sua aula experimental gratuita.</div>
+
+          <div class="hero-session-row">
+            <span>Seg • 19h00</span>
+            <span>2 vagas</span>
+          </div>
+          <div class="hero-session-row">
+            <span>Ter • 20h00</span>
+            <span>1 vaga</span>
+          </div>
+          <div class="hero-session-row">
+            <span>Qui • 18h30</span>
+            <span>3 vagas</span>
+          </div>
+
+          <div class="hero-card-footer">
+            Envie uma mensagem pelo WhatsApp informando o horário de interesse. <br>
+            <strong>Resposta rápida</strong> em até algumas horas úteis.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <h2>Sobre a escola</h2>
+      <p class="section-subtitle">
+        Ajudamos pessoas ocupadas a finalmente tirar o inglês do papel, com um acompanhamento
+        próximo e aulas adaptadas à rotina e à personalidade de cada aluno.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:0.7rem;font-size:0.9rem;color:#e5e7eb;">
+            Aqui você não entra em uma turma gigante nem recebe um curso engessado.
+            Cada aluno tem um plano de estudo claro, construído a partir de uma conversa inicial,
+            onde entendemos seu nível, seus objetivos e o tempo disponível por semana.
+          </p>
+          <p style="font-size:0.9rem;color:var(--muted);">
+            Trabalhamos com materiais modernos, situações reais de comunicação e feedback
+            constante para que você se escute falando, corrija o que trava e ganhe segurança
+            para usar o inglês fora da aula.
+          </p>
+
+          <div class="pill-list">
+            <span>Adultos & universitários</span>
+            <span>Inglês para viagem</span>
+            <span>Inglês profissional</span>
+            <span>Conversação contínua</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Pra quem é a <strong>Spokio English</strong>?</h3>
+          <ul class="check-list">
+            <li>Quem já tentou curso em turma e não conseguiu evoluir no seu ritmo.</li>
+            <li>Quem precisa do inglês para entrevista, viagem ou trabalho remoto.</li>
+            <li>Quem entende “quase tudo”, mas trava na hora de falar.</li>
+            <li>Quem está começando do zero e quer uma base sólida sem decoreba.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section id="metodo">
+      <h2>Como funciona o nosso método</h2>
+      <p class="section-subtitle">
+        Aulas online, ao vivo, com foco em conversação, mas sem deixar de lado gramática,
+        vocabulário e escuta. Tudo conectado aos seus objetivos.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Estrutura de cada aula</h3>
+          <ul class="check-list">
+            <li><strong>Warm-up em inglês</strong>: começamos falando do seu dia para aquecer a conversação.</li>
+            <li><strong>Input</strong>: textos curtos, áudios ou vídeos alinhados ao seu nível e interesses.</li>
+            <li><strong>Output guiado</strong>: você fala, descreve, opina e negocia em inglês com suporte.</li>
+            <li><strong>Feedback ao vivo</strong>: correção de erros mais importantes, com exemplos claros.</li>
+            <li><strong>Plano de estudo</strong> com tarefas simples para fazer entre as aulas (quando fizer sentido).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background:radial-gradient(circle at top,rgba(22,163,74,0.25),rgba(15,23,42,0.98));">
+          <h3>Formato das aulas</h3>
+          <ul class="check-list">
+            <li><strong>Online</strong> – Zoom ou Google Meet.</li>
+            <li><strong>Duração</strong> – 55 minutos ou 1h30 (dependendo do plano).</li>
+            <li><strong>Frequência</strong> – 1, 2 ou 3x por semana.</li>
+            <li><strong>Individual</strong> ou em dupla (você + 1 amigo[a]).</li>
+            <li><strong>Material incluso</strong> – você não precisa comprar livros.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS / PREÇOS -->
+    <section id="planos">
+      <h2>Planos e preços</h2>
+      <p class="section-subtitle">
+        Valores transparentes, sem matrícula escondida. Pagamento mensal via Pix ou cartão.
+        A aula experimental é gratuita, sem compromisso.
+      </p>
+
+      <div class="plans">
+        <!-- PLANO 1 -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-tag">Começando no inglês</div>
+            <div class="plan-name">Plano Starter</div>
+            <div class="plan-desc">Perfeito para quem está retomando o inglês ou começando do zero.</div>
+            <div class="price-row">
+              <div class="price-main">
+                R$ 000<span>/mês</span> <!-- TROCAR VALOR -->
+              </div>
+            </div>
+            <div class="price-note">1 aula individual por semana (55 min)</div>
+            <ul class="plan-list">
+              <li>Acompanhamento básico por WhatsApp.</li>
+              <li>Material digital incluso.</li>
+              <li>Recomendado para rotinas mais corridas.</li>
+            </ul>
+          </div>
+          <div class="plan-cta">
+            <a href="https://wa.me/SEU_NUMERO_AQUI?text=Oi! Quero saber mais sobre o Plano%20Starter" target="_blank"> <!-- TROCAR NÚMERO -->
+              <span>💬</span> Falar sobre este plano
+            </a>
+          </div>
+        </div>
+
+        <!-- PLANO 2 (DESTAQUE) -->
+        <div class="plan-card highlight">
+          <div>
+            <div class="plan-tag">Mais escolhido</div>
+            <div class="plan-name">Plano Conversação</div>
+            <div class="plan-desc">Para quem quer sentir evolução clara na fala em poucos meses.</div>
+            <div class="price-row">
+              <div class="price-main">
+                R$ 000<span>/mês</span> <!-- TROCAR VALOR -->
+              </div>
+            </div>
+            <div class="price-note">2 aulas individuais por semana (55 min)</div>
+            <ul class="plan-list">
+              <li>Foco forte em conversação guiada.</li>
+              <li>Feedback detalhado após as aulas.</li>
+              <li>Plano de estudos personalizado.</li>
+            </ul>
+          </div>
+          <div class="plan-cta">
+            <a href="https://wa.me/SEU_NUMERO_AQUI?text=Oi! Quero saber mais sobre o Plano%20Conversacao" target="_blank"> <!-- TROCAR NÚMERO -->
+              <span>⚡</span> Quero este plano
+            </a>
+          </div>
+        </div>
+
+        <!-- PLANO 3 -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-tag">Inglês intensivo</div>
+            <div class="plan-name">Plano Focus</div>
+            <div class="plan-desc">Ideal para prazos curtos: viagem marcada, entrevista, intercâmbio.</div>
+            <div class="price-row">
+              <div class="price-main">
+                R$ 000<span>/mês</span> <!-- TROCAR VALOR -->
+              </div>
+            </div>
+            <div class="price-note">3 aulas por semana (55 min) ou pacotes intensivos.</div>
+            <ul class="plan-list">
+              <li>Simulações de entrevista e reuniões.</li>
+              <li>Material específico para seu objetivo.</li>
+              <li>Contato mais próximo por WhatsApp.</li>
+            </ul>
+          </div>
+          <div class="plan-cta">
+            <a href="https://wa.me/SEU_NUMERO_AQUI?text=Oi! Quero saber mais sobre o Plano%20Focus" target="_blank"> <!-- TROCAR NÚMERO -->
+              <span>🚀</span> Montar plano intensivo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;font-size:0.8rem;color:var(--muted);">
+        * Valores podem variar conforme a quantidade de aulas, formato (individual ou dupla) e forma de pagamento.
+        Confirme na conversa pelo WhatsApp.
+      </p>
+    </section>
+
+    <!-- DEPOIMENTOS + FAQ -->
+    <section id="depoimentos">
+      <h2>Resultados dos alunos</h2>
+      <p class="section-subtitle">
+        Alguns relatos de quem decidiu dar um passo a mais no inglês com um acompanhamento próximo.
+      </p>
+
+      <div class="two-cols">
+        <div>
+          <div class="testimonial-card">
+            “Eu já tinha feito curso em turma por anos e travava para falar.
+            Em poucos meses de aula comecei a usar inglês nas reuniões e perdi o medo de errar.”
+            <div class="testimonial-name">Ana, 29 anos</div>
+            <div class="testimonial-meta">Analista de marketing · Inglês profissional</div>
+          </div>
+
+          <div class="testimonial-card" style="margin-top:0.9rem;">
+            “Marquei as aulas porque ia viajar e tinha vergonha de falar. Consegui resolver tudo em inglês,
+            pedir comida, perguntar informações... foi a primeira vez que me senti realmente à vontade.”
+            <div class="testimonial-name">Felipe, 32 anos</div>
+            <div class="testimonial-meta">Viagem internacional · Inglês para turismo</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="faq-item">
+            <h3>As aulas são 100% em inglês?</h3>
+            <p>
+              Dependendo do seu nível. No começo usamos português para explicar pontos importantes,
+              mas sempre puxando você para falar em inglês o máximo possível.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Posso cancelar quando quiser?</h3>
+            <p>
+              Sim. A cobrança é mensal. Você pode cancelar para o mês seguinte sem multa, apenas avisando com antecedência.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Tem certificado?</h3>
+            <p>
+              Emitimos certificado de conclusão de módulo ou de carga horária, conforme sua necessidade (empresa, intercâmbio etc.).
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Vocês preparam para entrevistas e processos seletivos?</h3>
+            <p>
+              Sim. Podemos montar um pacote focado em entrevistas de emprego, apresentação de portfólio, pitches ou processos de trainee.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <h2>Entre em contato</h2>
+      <p class="section-subtitle">
+        Tire suas dúvidas ou agende sua aula experimental gratuita. Respondo pessoalmente
+        e te ajudo a escolher o melhor plano para a sua rotina.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value">
+              <a href="https://wa.me/SEU_NUMERO_AQUI" target="_blank">(+55) 11 99999-9999</a> <!-- TROCAR -->
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">E-mail</div>
+            <div class="contact-value">
+              <a href="mailto:contato@spokio.net">contato@spokio.net</a> <!-- TROCAR -->
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Atendimento</div>
+            <div class="contact-value">
+              Seg a sex • 9h às 21h (horário de Brasília) <!-- TROCAR se quiser -->
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Formato</div>
+            <div class="contact-value">
+              Aulas 100% online
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://wa.me/SEU_NUMERO_AQUI?text=Oi! Quero agendar uma aula experimental de inglês" target="_blank">
+              💬 Agendar aula experimental
+            </a>
+            <a href="mailto:contato@spokio.net?subject=Informações%20sobre%20aulas%20de%20inglês">
+              ✉️ Enviar e-mail
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-hint">
+            Se preferir, preencha o formulário e entrarei em contato pelo WhatsApp ou e-mail:
+          </div>
+          <!-- Formulário simples usando mailto (pode trocar depois por ferramenta tipo Formspree) -->
+          <form action="mailto:contato@spokio.net" method="post" enctype="text/plain"> <!-- TROCAR E-MAIL -->
+            <div class="form-row">
+              <div>
+                <label for="nome">Nome*</label>
+                <input type="text" id="nome" name="Nome" required />
+              </div>
+              <div>
+                <label for="whats">WhatsApp*</label>
+                <input type="text" id="whats" name="WhatsApp" placeholder="(DDD) 00000-0000" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="nivel">Nível de inglês</label>
+                <select id="nivel" name="Nível">
+                  <option value="nao_sei">Não sei dizer</option>
+                  <option value="iniciante">Iniciante</option>
+                  <option value="intermediario">Intermediário</option>
+                  <option value="avancado">Avançado</option>
+                </select>
+              </div>
+              <div>
+                <label for="objetivo">Objetivo principal</label>
+                <select id="objetivo" name="Objetivo">
+                  <option value="geral">Inglês geral</option>
+                  <option value="trabalho">Trabalho / carreira</option>
+                  <option value="viagem">Viagem</option>
+                  <option value="entrevista">Entrevista / processo seletivo</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensagem">Conte um pouco sobre o que você busca</label>
+              <textarea id="mensagem" name="Mensagem" placeholder="Ex: quero destravar na fala e me preparar para entrevistas de emprego em inglês."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Enviar formulário</button>
+            <div class="form-hint">
+              Ao enviar, seu programa de e-mail pode abrir para confirmar o envio. Se preferir, você pode copiar a mensagem e enviar direto pelo WhatsApp.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Spokio English <!-- TROCAR nome --> · Todos os direitos reservados.
+    <br />
+    Site desenvolvido em HTML estático – pronto para hospedar em GitHub Pages, Netlify ou similar.
+  </footer>
+
+  <script>
+    // Atualiza ano automático
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
